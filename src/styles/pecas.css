@@ -1,0 +1,150 @@
+/* Peças comuns: rótulo, títulos, botões, balões, setas e os estados de entrada. */
+
+.rotulo {
+  font: 600 max(12px, calc(12.5 * var(--su)))/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+  margin-bottom: calc(18 * var(--su));
+}
+
+.titulo {
+  font-family: var(--serifa);
+  font-weight: 540;
+  font-size: calc(60 * var(--su));
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  text-wrap: balance;
+}
+@media (max-width: 760px) { .titulo { font-size: calc(38 * var(--su)); line-height: 1.04; } }
+.cor { color: var(--destaque); }
+.leve { color: var(--apagado); }
+
+/* palavras dos títulos (motion/titulos.js): cada uma sobe e aparece; a caixa tem folga para acento e perna */
+.palavra { display: inline-block; padding: 0.06em 0.02em 0.1em; margin: -0.06em -0.02em -0.1em; }
+.js [data-titulo]:not(.is-pronto) { opacity: 0; }
+/* cada palavra nasce invisível e só aparece na animação dela (antes, o título aparecia em cinza ao dividir as palavras
+   e "piscava" quando a animação começava) */
+.js .palavra { opacity: 0; color: var(--apagado); transition: color 0.45s var(--sai); }
+.js .palavra.is-acesa { color: inherit; }
+html.reduzido .palavra { opacity: 1 !important; }
+
+/* blocos que entram subindo pouco (sem desfoque: blur pesa na rolagem) */
+.js [data-entra] { opacity: 0; transform: translateY(14px); }
+.js [data-entra].is-dentro {
+  opacity: 1; transform: none;
+  transition: opacity 0.75s var(--sai), transform 0.9s var(--sai);
+  transition-delay: var(--atraso, 0s);
+}
+html.reduzido [data-entra] { opacity: 1 !important; transform: none !important; }
+
+/* botões em pílula: o brilho de esmalte corre por cima no hover */
+.botao {
+  --altura: max(46px, calc(50 * var(--su)));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--altura);
+  padding: 0 calc(26 * var(--su));
+  padding-inline: max(20px, calc(26 * var(--su)));
+  border-radius: 999px;
+  font: 500 max(15px, calc(15.5 * var(--su)))/1 var(--sans);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s var(--sai), background-color 0.3s var(--sai), color 0.3s var(--sai), box-shadow 0.3s var(--sai);
+}
+.botao::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 60%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.42) 45%, rgb(255 255 255 / 0.1) 60%, transparent 100%);
+  transform: translateX(-130%) skewX(-12deg);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  html:not(.toque) .botao:hover::after { transform: translateX(230%) skewX(-12deg); transition: transform 0.75s var(--meio); }
+}
+.botao:active { transform: scale(0.965); }
+.botao--escuro { background: var(--botao); color: var(--botao-tinta); }
+html:not(.toque) .botao--escuro:hover { box-shadow: 0 10px 24px -12px rgb(27 20 22 / 0.55); }
+.botao--claro { background: rgb(27 20 22 / 0.06); color: var(--tinta); }
+.botao--claro::after { background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.7) 45%, transparent 100%); }
+html:not(.toque) .botao--claro:hover { background: rgb(27 20 22 / 0.11); }
+.botao--branco { background: #fff; color: var(--tinta); }
+.botao--branco::after { background: linear-gradient(105deg, transparent 0%, rgb(247 182 200 / 0.55) 45%, transparent 100%); }
+html:not(.toque) .botao--branco:hover { box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.45); }
+.botao--cor { background: var(--destaque); color: var(--destaque-tinta); }
+.botao--mini { --altura: 40px; padding-inline: 18px; font-size: 14px; }
+.toque .botao--mini { --altura: 44px; }
+.botao--largo { width: 100%; }
+.botao--topo { --altura: 40px; padding-inline: 20px; font-size: 14.5px; }
+
+/* balões com rabinho: saltam por mola curta quando a seção chega (motion/titulos.js) */
+.balao {
+  --bc: var(--tinta);
+  --bt: #fff;
+  position: absolute;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5em 0.95em 0.56em;
+  border-radius: 999px;
+  background: var(--bc);
+  color: var(--bt);
+  font: 500 max(13px, calc(15 * var(--su)))/1 var(--sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transform-origin: 30% 130%;
+  rotate: var(--giro, -4deg);
+  box-shadow: 0 8px 18px -10px rgb(27 20 22 / 0.45);
+  pointer-events: none;
+}
+.balao::after {
+  content: '';
+  position: absolute;
+  left: 26%;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+.balao--cereja { --bc: var(--c-cereja); }
+.balao--oliva { --bc: var(--c-oliva); }
+.balao--lilas { --bc: var(--c-lilas); --bt: #1b1416; }
+.balao--vinho { --bc: var(--c-vinho); }
+.balao--limao { --bc: var(--c-limao); --bt: #1b1416; }
+.balao--chiclete { --bc: var(--c-chiclete); --bt: #1b1416; }
+.balao--tinta { --bc: var(--tinta); }
+.js [data-balao] { opacity: 0; scale: 0.3; }
+.js [data-balao].is-dentro { opacity: 1; scale: 1; transition: opacity 0.25s ease, scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: var(--atraso, 0.35s); }
+html.reduzido [data-balao] { opacity: 1 !important; scale: 1 !important; }
+
+/* setas redondas (coleção, carrossel) */
+.seta {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 6px 16px -10px rgb(0 0 0 / 0.5);
+  transition: background-color 0.25s var(--sai), color 0.25s var(--sai), transform 0.25s var(--sai);
+}
+.seta svg { width: 20px; height: 20px; transition: transform 0.3s var(--sai); }
+html:not(.toque) .seta:hover { background: var(--tinta); color: #fff; }
+html:not(.toque) .seta[data-anterior]:hover svg { transform: translateX(-2px); }
+html:not(.toque) .seta[data-proximo]:hover svg { transform: translateX(2px); }
+.seta:active { transform: scale(0.92); }
+.seta--clara { background: rgb(27 20 22 / 0.06); box-shadow: none; }
+.seta:disabled { opacity: 0.35; pointer-events: none; }

@@ -1,0 +1,84 @@
+<section class="manifesto" id="servicos" aria-labelledby="manifesto-texto">
+  <p class="rotulo manifesto__rotulo" data-entra>Serviços</p>
+  <div class="manifesto__pilha" data-vaga="pilha">
+    <span class="balao balao--tinta manifesto__balao manifesto__balao--a" data-balao>Manicure</span>
+    <span class="balao balao--lilas manifesto__balao manifesto__balao--b" data-balao>Nail art</span>
+  </div>
+  <p class="manifesto__texto" id="manifesto-texto" data-titulo data-acende>Unha feita com calma, <span class="miudo" style="--cor: var(--c-chiclete)"><svg><use href="#i-coracao"/></svg></span> pé cuidado, <span class="miudo miudo--foto"><img src="./img/miudo-rosa-96.webp" width="96" height="96" alt="" loading="lazy"></span> sobrancelha no lugar <span class="cor">e depilação em dia,</span> <span class="miudo" style="--cor: var(--c-limao)"><svg><use href="#i-brilho"/></svg></span> tudo com a mesma pessoa.</p>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+  <div class="cardapio__texto">
+    <h2 class="titulo" id="cardapio-titulo" data-titulo>Tudo o que <br><span class="cor">eu faço.</span></h2>
+    <p class="cardapio__corpo" data-entra>Escolha um serviço ou junte vários no mesmo horário. Os valores eu passo pelo WhatsApp: toque no serviço e a mensagem já vai pronta.</p>
+    <ul class="cardapio__icones" aria-hidden="true" data-entra>
+      <li style="--x: 6%; --y: 18%; --r: -8deg"><svg><use href="#i-frasco"/></svg></li>
+      <li style="--x: 28%; --y: 2%; --r: 6deg"><svg><use href="#i-pincel"/></svg></li>
+      <li style="--x: 50%; --y: 26%; --r: -4deg"><svg><use href="#i-gota"/></svg></li>
+      <li style="--x: 72%; --y: 6%; --r: 10deg"><svg><use href="#i-lixa"/></svg></li>
+      <li style="--x: 16%; --y: 62%; --r: 4deg"><svg><use href="#i-flor"/></svg></li>
+      <li style="--x: 40%; --y: 70%; --r: -10deg"><svg><use href="#i-cereja"/></svg></li>
+      <li style="--x: 64%; --y: 58%; --r: 8deg"><svg><use href="#i-brilho"/></svg></li>
+      <li style="--x: 86%; --y: 44%; --r: -6deg"><svg><use href="#i-coracao"/></svg></li>
+    </ul>
+    <div class="cardapio__botoes" data-entra>
+      <button class="botao botao--escuro" type="button" data-ir-precos><span>Consultar valores</span></button>
+      <a class="botao botao--claro" href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><span>Agendar</span></a>
+    </div>
+  </div>
+
+  <div class="pasta" data-pasta data-entra>
+    <div class="pasta__abas" role="tablist" aria-label="Serviços e valores">
+      <button class="pasta__aba" role="tab" id="aba-servicos" aria-controls="painel-servicos" aria-selected="true" type="button">Serviços <span class="pasta__conta">8</span></button>
+      <button class="pasta__aba" role="tab" id="aba-precos" aria-controls="painel-precos" aria-selected="false" tabindex="-1" type="button">Valores <span class="pasta__conta">9</span></button>
+    </div>
+    <div class="pasta__corpo">
+      <div class="pasta__painel" role="tabpanel" id="painel-servicos" aria-labelledby="aba-servicos">
+        <ol class="grade" data-vaga="grade">
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-limao)"></div><p class="servico__nome">Manicure</p><p class="servico__preco">cutilagem e esmalte</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-lilas)"></div><p class="servico__nome">Pedicure</p><p class="servico__preco">pés cuidados</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-chiclete)"></div><p class="servico__nome">Esmaltação em gel</p><p class="servico__preco">brilho e cor</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-tangerina)"></div><p class="servico__nome">Nail art</p><p class="servico__preco">desenhos e pedrinhas</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-menta)"></div><p class="servico__nome">Sobrancelhas</p><p class="servico__preco">design</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-cereja)"></div><p class="servico__nome">Esmaltação</p><p class="servico__preco">a cor que você quiser</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-garrafa)"></div><p class="servico__nome">Depilação</p><p class="servico__preco">com hora marcada</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-vinho)"></div><p class="servico__nome">Francesinha</p><p class="servico__preco">clássica ou colorida</p></li>
+        </ol>
+      </div>
+      <div class="pasta__painel" role="tabpanel" id="painel-precos" aria-labelledby="aba-precos" hidden>
+        <div class="precos">
+          <!-- Sem preços publicados: quando a Debora mandar a tabela, troque "Consultar" pelo valor e a observação pela duração. -->
+          <div class="precos__grupo">
+            <h3>Mãos</h3>
+            <ul>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20manicure%3F" target="_blank" rel="noopener"><span>Manicure</span><i></i><span>Consultar</span><small>cutilagem e esmalte</small></a></li>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20esmalta%C3%A7%C3%A3o%20em%20gel%3F" target="_blank" rel="noopener"><span>Esmaltação em gel</span><i></i><span>Consultar</span><small>brilho e cor</small></a></li>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20francesinha%3F" target="_blank" rel="noopener"><span>Francesinha</span><i></i><span>Consultar</span><small>clássica ou colorida</small></a></li>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20nail%20art%3F" target="_blank" rel="noopener"><span>Nail art</span><i></i><span>Consultar</span><small>desenhos e pedrinhas</small></a></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Pés</h3>
+            <ul>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20pedicure%3F" target="_blank" rel="noopener"><span>Pedicure</span><i></i><span>Consultar</span><small>cutilagem e esmalte</small></a></li>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20manicure%20e%20pedicure%3F" target="_blank" rel="noopener"><span>Manicure e pedicure</span><i></i><span>Consultar</span><small>no mesmo horário</small></a></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Rosto e corpo</h3>
+            <ul>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20design%20de%20sobrancelhas%3F" target="_blank" rel="noopener"><span>Design de sobrancelhas</span><i></i><span>Consultar</span><small>com hora marcada</small></a></li>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20depila%C3%A7%C3%A3o%3F" target="_blank" rel="noopener"><span>Depilação</span><i></i><span>Consultar</span><small>diga a região na mensagem</small></a></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Na sua casa</h3>
+            <ul>
+              <li><a href="https://wa.me/5514981215404?text=Oi%2C%20Debora%21%20Qual%20o%20valor%20de%20atendimento%20em%20domic%C3%ADlio%3F" target="_blank" rel="noopener"><span>Atendimento em domicílio</span><i></i><span>Consultar</span><small>mande o seu bairro</small></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

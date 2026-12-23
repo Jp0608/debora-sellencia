@@ -1,0 +1,96 @@
+/* Cores em papéis (nunca o nome da cor nas peças): ?tema= troca a paleta inteira ao vivo. */
+:root {
+  --fundo: #f9f3f1;
+  --painel: #f3e4e1;
+  --cartao: #fffcfb;
+  --tinta: #1d1316;
+  --tinta-2: #4b4244;
+  --apoio: #7d6f72;
+  --apagado: #d3c4c3;
+  --fio: rgb(27 20 22 / 0.1);
+  --destaque: #c01f5f;
+  --destaque-tinta: #fff;
+  --faixa: #f7b6c8;
+  --faixa-tinta: #1d1316;
+  --plano: #6fd0c4;
+  --plano-tinta: #1d1316;
+  --botao: #1d1316;
+  --botao-tinta: #fff;
+
+  /* as cores de esmalte (fotos, balões, amostras): são da marca e não mudam com o tema */
+  --c-cereja: #c01f5f;
+  --c-chiclete: #f7b6c8;
+  --c-tangerina: #ff7d4d;
+  --c-limao: #f7d95c;
+  --c-oliva: #14807b;
+  --c-lilas: #b9a5e6;
+  --c-vinho: #5a1230;
+  --c-garrafa: #14807b;
+  --c-menta: #a9dccb;
+
+  --serifa: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* escala de site: 1 px de design = 1 px de verdade a partir de 1280 e encolhe abaixo; nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  /* escala de cena (só o hero): acompanha a tela pela largura e pela altura */
+  --u: min(100vw / 1440, 100svh / 880);
+  --margem: calc(72 * var(--su));
+  --largura: 1264px;
+  --raio-g: 26px;
+  --raio-m: 18px;
+  --raio-p: 12px;
+
+  /* curvas públicas (easings.net) */
+  --sai: cubic-bezier(0.25, 1, 0.5, 1); /* easeOutQuart */
+  --entra: cubic-bezier(0.5, 0, 0.75, 0); /* easeInQuart */
+  --meio: cubic-bezier(0.76, 0, 0.24, 1); /* easeInOutQuart */
+}
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --u: min(100vw / 390, 100svh / 760);
+    --margem: 20px;
+  }
+}
+
+[data-tema='lilas'] {
+  --fundo: #f3f0f5;
+  --painel: #e8e2ee;
+  --cartao: #fdfcff;
+  --tinta: #191523;
+  --tinta-2: #463f52;
+  --apoio: #7f7889;
+  --apagado: #c6c0cf;
+  --destaque: #6b3fb5;
+  --faixa: #eef25c;
+  --plano: #c9b3ec;
+  --plano-tinta: #191523;
+  --botao: #191523;
+}
+
+[data-tema='vinho'] {
+  --fundo: #f4eee6;
+  --painel: #eae1d5;
+  --cartao: #fffcf6;
+  --tinta: #22130f;
+  --tinta-2: #4f3d36;
+  --apoio: #8a7a70;
+  --apagado: #cfc3b6;
+  --destaque: #6e0f1f;
+  --faixa: #6b7a1f;
+  --faixa-tinta: #f6efe3;
+  --plano: #5e0b1a;
+  --plano-tinta: #f6efe3;
+  --botao: #5e0b1a;
+}
+
+[data-tema='tangerina'] {
+  --fundo: #f7f2ec;
+  --painel: #efe6dc;
+  --destaque: #e2520e;
+  --faixa: #f7b6c8;
+  --plano: #ff7a2f;
+  --botao: #1b1416;
+}

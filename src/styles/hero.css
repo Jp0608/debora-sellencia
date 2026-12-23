@@ -1,0 +1,90 @@
+/* Hero: título centrado, o leque e a frase. Escala de cena (--u acompanha largura e altura da tela): tudo cabe
+   numa tela de 1440 × 720 a 1440 × 932. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(calc(250 * var(--u)), calc(370 * var(--u))) auto auto;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  padding: calc(146 * var(--u)) var(--margem) calc(58 * var(--u));
+  text-align: center;
+}
+.hero__titulo {
+  font-family: var(--serifa);
+  font-weight: 540;
+  font-size: calc(86 * var(--u));
+  line-height: 0.98;
+  letter-spacing: -0.034em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  align-self: end;
+}
+.hero__leque { position: relative; width: min(100%, calc(1060 * var(--u))); height: 100%; min-height: calc(250 * var(--u)); margin-block: calc(10 * var(--u)) calc(18 * var(--u)); }
+.hero__texto {
+  max-width: 34em;
+  margin-bottom: calc(28 * var(--u));
+  font-size: max(15px, calc(17.5 * var(--u)));
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+.hero__botoes { display: flex; gap: 10px; }
+.hero__balao--a { left: 11%; top: 4%; --giro: -5deg; }
+.hero__balao--b { right: 9%; top: 9%; --giro: 6deg; }
+
+@media (max-width: 760px) {
+  .hero { padding: calc(100 * var(--u)) 20px calc(34 * var(--u)); grid-template-rows: auto calc(290 * var(--u)) auto auto; }
+  .hero__titulo { font-size: calc(46 * var(--u)); line-height: 1; }
+  .hero__botoes { flex-direction: column; width: 100%; gap: 8px; }
+  .hero__botoes .botao { width: 100%; }
+  .hero__leque { margin-top: 18px; }
+  .hero__balao--a { left: 1%; top: 10%; }
+  .hero__balao--b { right: 1%; top: 15%; }
+}
+
+/* o baralho: camada em coordenadas da página, por cima das seções (motion/baralho.js posiciona cada carta) */
+.baralho { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 6; pointer-events: none; }
+.carta {
+  --w: 220px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  aspect-ratio: 480 / 558;
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--cor);
+  box-shadow: 0 1px 2px rgb(27 20 22 / 0.12), 0 18px 36px -16px rgb(27 20 22 / 0.42);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+.carta img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--sai); }
+/* a carta em foco (motion/baralho.js decide qual, pela área de toque em repouso): o brilho de esmalte corre por cima,
+   a foto aproxima e o nome da cor aparece. As cartas nunca recebem o ponteiro direto. */
+.carta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 46%, transparent 62%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.carta.is-foco::after { transform: translateX(110%); transition: transform 0.8s var(--meio); }
+.carta.is-foco img { transform: scale(1.04); }
+.carta__nome {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  padding: 7px 12px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--tinta);
+  font: 500 13px/1 var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.35s var(--sai);
+}
+.carta.is-foco .carta__nome, .carta.is-tocada .carta__nome { opacity: 1; transform: none; transition-delay: 0.08s; }
